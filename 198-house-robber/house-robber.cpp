@@ -3,19 +3,20 @@ public:
      int rob(vector<int>& nums) {
 
         int n = nums.size();
-        vector<int> dp(n,-1);
-        dp[0] = nums[0];
+        int prev = nums[0];
+        int prev2 = 0;
 
         for(int i =1; i<n;i++)
         {
-            int pick = nums[i];
-            if(i>1) pick += dp[i-2];
-            int npick = dp[i-1];
+            int pick = nums[i] + prev2;            
+            int npick = prev;
 
-            dp[i] = max(pick,npick);
+            int ans = max(pick,npick);
+            prev2 = prev;
+            prev = ans;
         }
 
-        return dp[n-1];
+        return prev;
         
     }
 };
